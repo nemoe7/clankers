@@ -11,6 +11,7 @@
 - NEVER use `cd`.
 - MUST use `git switch` to change branches; NEVER `git checkout` or other syntax.
 - MUST run global `ruff`; NEVER use a venv-local ruff.
+- MUST use `semgrep` only for static checking when no other static-check tool is installed.
 
 - Review feedback: answer questions in chat and wait for replies, inspect points needing inspection; address every point before editing anything or resubmitting; NEVER resubmit unchanged or count an edit as addressing feedback.
 - Plans MUST use `submit_plan`, which writes the plan file; NEVER write a separate one or use `plan_exit`/`open_plan`. Generated plan files in the plan folder, suffixed `approved`/`annotations`/`denied`, join the deletion flow.
