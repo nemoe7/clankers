@@ -42,10 +42,10 @@ flowchart TB
 | [`rules/wenyan/CHATGPT-CUSTOM.txt`](rules/wenyan/CHATGPT-CUSTOM.txt) | `Unicode chars` | 1,479 `chars` |
 | [`rules/wenyan/CHATGPT-MORE.txt`](rules/wenyan/CHATGPT-MORE.txt) | `Unicode chars` | 1,161 `chars` |
 | [`skills/arena-steering/SKILL.md`](skills/arena-steering/SKILL.md) | `o200k_base` | 2,291 `tok` |
-| [`skills/astroneer-modding/SKILL.md`](skills/astroneer-modding/SKILL.md) | `o200k_base` | 1,540 `tok` |
+| [`skills/astroneer-modding/SKILL.md`](skills/astroneer-modding/SKILL.md) | `o200k_base` | 1,214 `tok` |
 | [`skills/nemoizer/SKILL.md`](skills/nemoizer/SKILL.md) | `o200k_base` | 1,751 `tok` |
 | [`skills/nuu/SKILL.md`](skills/nuu/SKILL.md) | `o200k_base` | 2,961 `tok` |
-| [`skills/squash/SKILL.md`](skills/squash/SKILL.md) | `o200k_base` | 1,781 `tok` |
+| [`skills/squash/SKILL.md`](skills/squash/SKILL.md) | `o200k_base` | 1,721 `tok` |
 | [`system-prompts/NEMOGPT.md`](system-prompts/NEMOGPT.md) | `o200k_base` | 3,958 `tok` |
 | [`system-prompts/wenyan/NEMOGPT.md`](system-prompts/wenyan/NEMOGPT.md) | `o200k_base` | 4,025 `tok` |
 | [`userscripts/arena-prompt-fill.txt`](userscripts/arena-prompt-fill.txt) | `o200k_base` | 876 `tok` |

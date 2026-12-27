@@ -1,0 +1,24 @@
+# ActorItemConverterComponent (/Script/Astro.ActorItemConverterComponent)
+
+20 functions:
+
+- AuthorityCancelActiveConversions
+- AuthorityDecrementSelectedOutputItemTypeIndex
+- AuthorityGetItemConverterState
+- AuthorityHandleItemComponentChanged
+- AuthorityIncrementSelectedOutputItemTypeIndex
+- AuthoritySetConverterWantsToBeActive
+- AuthoritySetExternalResourceProviderSlotsForPlayer
+- AuthoritySetOutputEjectionType
+- AuthoritySetSelectedOutputItemTypeIndex
+- AuthoritySetShouldLoopProduction
+- GetConversionRecipeInputStatus
+- GetSelectedOutputItemType
+- GetSelectedOutputRecipe
+- GetShouldLoopProduction
+- HandleItemChangedInResourceSlot
+- IsItemConversionInputItemStatusValid
+- IsItemConversionRecipeInputStatusValid
+- OnAuthorityAddedActiveItemConversion
+- OnAuthorityRemovedActiveItemConversion
+- OnReplicationDataChanged

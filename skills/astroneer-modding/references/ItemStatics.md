@@ -1,0 +1,44 @@
+# ItemStatics (/Script/Astro.ItemStatics)
+
+40 functions:
+
+- AmountFromRate
+- AmountFromRecipe
+- AnalyticsRecordItemCraftedEvent
+- CanHeldItemInteractWithTargetItem
+- CanSwapHeldItemWithSlottedItem
+- ConvertDeformationDeltaToSedimentAmount
+- DestroyItemAndAllSlottedItemsRecursively
+- FindRecipeTarget
+- GetCraftingSourcesTooltipDescription
+- GetExamineVerb
+- GetLargeCanisterCapacity
+- GetMediumCanisterCapacity
+- GetPackageTypeForItem
+- GetSmallGasCanisterCapacity
+- GetUseContextVerb
+- IsContainerItemType
+- IsDeployablePackageItemType
+- IsItemPartOfRecipe
+- IsItemTypeOnlyStoredInContainers
+- IsPackageableItemType
+- IsRecipeValid
+- IsScannableStatusValid
+- ItemUnitAmount
+- MakeItemRecipe
+- MakeItemRecipeFromSlots
+- PhysicalItemDefault
+- PhysicalItemGetDefaultLiteralItemTypeClass
+- PhysicalItemResetItemStartingAmountAndCapacityToClassDefaults
+- PhysicalItemTypeCDO
+- RecipeFromAmount
+- RefundNuggetsForItem
+- RemoveItemFromBundle
+- RemoveItemFromBundleAndPlaceOnGroundNearby
+- ResourcePassesFiltrationList
+- RestorePartialNuggetsForItem
+- SmallItemAmountDelta
+- SpawnDeployablePackagedItem
+- TryCraftItem
+- TryCraftItemDelta
+- WillCraftItem

@@ -1,101 +1,109 @@
 ---
 name: astroneer-modding
 description: >
-  Guide Astroneer UE4SS Lua mods installed as loose folders: install UE4SS,
-  drop a mod folder into the ue4ss Mods dir, enable it via enabled.txt or mods.txt.
-  No .pak, no repak, no metadata.json, no AstroModLoader required.
+  Reference for Astroneer UE4SS Lua mods: /Script/Astro. classes and functions for
+  hook targets (NotifyOnNewObject, RegisterHook, StaticFindObject, FindObject, UEHelpers).
 metadata:
-  version: "0.2.0"
-  baseline: >-
-    skills/refs/astroneer-modding/SKILL.md is the unsquashed original. Amend this
-    file first, then squash it into skills/astroneer-modding/SKILL.md and re-measure
-    against the budget in the repository README. This file carries no budget of its own.
+  version: "0.3.0"
 ---
 
 # Astroneer Modding (loose UE4SS Lua mods)
 
-Guide Astroneer modding with UE4SS Lua scripts installed as loose folders — no
-`.pak` files, no repak, no `metadata.json`, no AstroModLoader. Use this skill when
-the task creates, edits, enables, or reloads Astroneer UE4SS Lua mods.
+Reference for writing Astroneer UE4SS Lua mods installed as loose folders under
+`ue4ss\Mods\<ModName>\Scripts\main.lua`.
 
-The upstream `astroneermodding` repo covers `.pak`-based mods via AstroModLoader;
-that workflow is intentionally out of scope here. This skill documents the loose
-UE4SS mod layout instead, sourced from the UE4SS documentation and Astroneer UE4SS
-setup notes.
+Contents come from a `Ctrl+J` UE4SS object dump of Astroneer (668 `/Script/Astro.`
+classes). The raw dump is not committed — gitignored due to size. Each class has its
+own folder under `references/` with an `index.md` listing its full function set.
 
-## Use when
+## Items
 
-- Creating or editing an Astroneer UE4SS Lua mod as a loose folder.
-- Installing UE4SS for Astroneer and configuring it for version 4.27.
-- Enabling a UE4SS Lua mod via `enabled.txt` or `mods.txt`.
-- Reloading Lua edits without restarting the game (hot reload).
+- `references/PhysicalItem.md` — PhysicalItem (61 funcs).
+- `references/ItemComponent.md` — ItemComponent (32 funcs).
+- `references/ItemStatics.md` — ItemStatics (40 funcs).
+- `references/JetpackItem.md` — JetpackItem (35 funcs).
+- `references/SnailItem.md` — SnailItem (30 funcs).
+- `references/VtolItem.md` — VtolItem (31 funcs).
+- `references/HoverboardItem.md` — HoverboardItem (15 funcs).
+- `references/ItemPad.md` — ItemPad (12 funcs).
+- `references/ItemType.md` — ItemType (3 funcs).
+- `references/ActorItemConverterComponent.md` — ActorItemConverterComponent (20 funcs).
+- `references/DeployableItemPackageComponent.md` — DeployableItemPackageComponent (18 funcs).
 
-## Do not use when
+## Slots
 
-- The task packs `.pak` files, writes `metadata.json`, or uses AstroModLoader /
-  AutoIntegrator. Read `skills/astroneer-modding/astroneermodding/docs/` (if you
-  have dumped that repo) for that workflow instead.
-- The task touches Unreal Engine code or blueprint mods via ModdingKit.
+- `references/SlotsComponent.md` — SlotsComponent (72 funcs).
+- `references/SlotStatics.md` — SlotStatics (99 funcs).
+- `references/SlotConnection.md` — SlotConnection (28 funcs).
+- `references/ItemSlot.md` — ItemSlot (6 funcs).
+- `references/PowerSlot.md` — PowerSlot (6 funcs).
+- `references/SlotOrganizationRule.md` — SlotOrganizationRule (4 funcs).
 
-## Prerequisites
+## Power and oxygen
 
-1. Install UE4SS for Astroneer: extract the UE4SS v3 experimental build into
-   `<Astroneer install>\Astro\Binaries\Win64\` (next to `Astro.exe` / `UE4SS.dll`).
-   The experimental build creates a `ue4ss\` folder beside the executable.
-2. Open `ue4ss\UE4SS-settings.ini` and set the engine version override:
-   `[EngineVersionOverride] MajorVersion = 4, MinorVersion = 27`.
-   Astroneer runs UE 4.27; without this override UE4SS may not attach.
-3. Launch the game once so UE4SS initializes its `ue4ss\Mods\` folder.
+- `references/PowerComponent.md` — PowerComponent (23 funcs).
+- `references/OxygenatorComponent.md` — OxygenatorComponent (8 funcs).
+- `references/StreamingPowerSplitter.md` — StreamingPowerSplitter (6 funcs).
+- `references/StreamingPowerSystem.md` — StreamingPowerSystem (4 funcs).
+- `references/ActorStreamingPowerCableComponent.md` — ActorStreamingPowerCableComponent (5 funcs).
+- `references/ActorStreamingPowerNodeComponent.md` — ActorStreamingPowerNodeComponent (1 func).
+- `references/LargeBattery.md` — LargeBattery (3 funcs).
+- `references/MediumBattery.md` — MediumBattery (2 funcs).
+- `references/BatteryActuator.md` — BatteryActuator (6 funcs).
+- `references/ActorSolarPowerGeneratorComponent.md` — ActorSolarPowerGeneratorComponent (7 funcs).
+- `references/ActorWindPowerGeneratorComponent.md` — ActorWindPowerGeneratorComponent (1 func).
 
-## Where mods go
+## Terrain
 
-UE4SS loads loose mods from its `Mods` folder, created next to `UE4SS.dll`:
-`<Astroneer install>\Astro\Binaries\Win64\ue4ss\Mods\`
+- `references/TerrainAnalyzerComponent.md` — TerrainAnalyzerComponent (12 funcs).
+- `references/TerrainBrush.md` — TerrainBrush (8 funcs).
+- `references/TerrainPhysicsComponent.md` — TerrainPhysicsComponent (10 funcs).
 
-The path can be redirected with `ModsFolderPath` in `UE4SS-settings.ini`
-(default: `<dll directory>/Mods`).
+## Tools
 
-## Mod layout
+- `references/DeformTool.md` — DeformTool (70 funcs).
+- `references/MultiTool.md` — MultiTool (67 funcs).
+- `references/PlayerToolComponent.md` — PlayerToolComponent (4 funcs).
 
-Each mod is its own folder under `Mods\`:
+## Vehicles and shuttles
 
-```
-ue4ss\Mods\
-    <ModName>\
-        enabled.txt
-        Scripts\
-            main.lua
-```
+- `references/VehicleBase.md` — VehicleBase (7 funcs).
+- `references/VehicleDrill.md` — VehicleDrill (29 funcs).
+- `references/RailCarBase.md` — RailCarBase (29 funcs).
+- `references/RailPostComponent.md` — RailPostComponent (20 funcs).
+- `references/RailPostStationComponent.md` — RailPostStationComponent (10 funcs).
+- `references/Shuttle.md` — Shuttle (3 funcs).
+- `references/ShuttleAutomationComponent.md` — ShuttleAutomationComponent (17 funcs).
 
-- `enabled.txt` — an empty file in the mod root; newer UE4SS versions enable the
-  mod automatically when present.
-- `Scripts\main.lua` — entry point; UE4SS runs it when the mod loads.
-- Optional: additional `.lua` files beside `main.lua`, loaded with `require`.
+## Backpack and printers
 
-For older UE4SS versions without `enabled.txt`, enable via `ue4ss\Mods\mods.txt`:
-add a line `ModName : 1` (enable) or `ModName : 0` (disable). `mods.txt` is read
-only at game startup.
+- `references/Backpack.md` — Backpack (33 funcs).
+- `references/PrinterComponent.md` — PrinterComponent (61 funcs).
+- `references/MegastructurePrinterLogicComponent.md` — MegastructurePrinterLogicComponent (17 funcs).
+- `references/BreadboardPrinterComponent.md` — BreadboardPrinterComponent (22 funcs).
+- `references/MegaPrinterDrone.md` — MegaPrinterDrone (12 funcs).
 
-## Shared libraries
+## Research
 
-UE4SS exposes a shared `ue4ss\Mods\shared\` folder (e.g. `shared\Types.lua` for
-API type definitions in development builds). A mod can drop its own libraries into
-`Mods\<ModName>\shared\` next to its folder; they load for every enabled mod.
-Only one copy of a shared file may exist — the last enabled mod's copy wins.
+- `references/ResearchSystem.md` — ResearchSystem (15 funcs).
+- `references/ActorResearchComponent.md` — ActorResearchComponent (4 funcs).
 
-## Developing
+## Planets
 
-1. Write or edit `Scripts\main.lua` in your mod folder.
-2. Save, then reload: press `Ctrl+R` in-game if hot reload is enabled
-   (`EnableHotReloadSystem` in `UE4SS-settings.ini`), otherwise restart the game.
-3. Check the UE4SS console / log for Lua errors, syntax errors, and failed
-   `require`s.
+- `references/PlanetStatics.md` — PlanetStatics (35 funcs).
+- `references/AstroPlanet.md` — AstroPlanet (20 funcs).
+- `references/MiniPlanet.md` — MiniPlanet (3 funcs).
 
-## Working with sources
+## Tether
 
-- UE4SS Lua mod guide: https://docs.ue4ss.com/guides/creating-a-lua-mod
-- General UE4SS mod layout: https://modding.wiki/en/UnrealEngineModdingGuides/CreatingLuaModsWithUE4SS
-- Astroneer UE4SS install notes: Nexus Mods Astroneer "Mod installation (manual)"
+- `references/TetherAttachComponent.md` — TetherAttachComponent (12 funcs).
+- `references/TetherBooper.md` — TetherBooper (8 funcs).
+- `references/TetherNetwork.md` — TetherNetwork (4 funcs).
+- `references/TetherPostComponent.md` — TetherPostComponent (4 funcs).
 
-The dumped `astroneermodding` repo is not required for this workflow and is not
-kept in `skills/astroneer-modding/`.
+## Player and UI
+
+- `references/PlayController.md` — PlayController (194 funcs).
+- `references/AstroCharacter.md` — AstroCharacter (83 funcs).
+- `references/AstroCharacterMovementComponent.md` — AstroCharacterMovementComponent (21 funcs).
+- `references/AstroCheatManager.md` — AstroCheatManager (70 funcs).

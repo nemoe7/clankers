@@ -1,0 +1,8 @@
+# StreamingPowerSystem (/Script/Astro.StreamingPowerSystem)
+
+4 functions:
+
+- AddPoweredItemToActorsPowerNode
+- CreateMergedConnectionBetweenStreamingPowerNodesOnActors
+- RemovePoweredItemFromActorsPowerNode
+- SplitMergedConnectionBetweenStreamingPowerNodesOnActors

@@ -1,0 +1,39 @@
+# PlanetStatics (/Script/Astro.PlanetStatics)
+
+35 functions:
+
+- AreAtmosphericResourcesEqual
+- EscapedBody
+- EscapedBodyByLocation
+- FromPlanet
+- GeneratePlanetGravitySources
+- GetBodyGravity
+- GetBodyGravityAtLocation
+- GetClosestPlanet
+- GetGateStation
+- GetMiniPlanet
+- GetOrbitalPlatform
+- GetOrbitalPlatformAndPlanetIdentifier
+- GetPlanet
+- GetPlanetByID
+- GetPlanetByLocation
+- GetPlanetIdentifier
+- GetPlanets
+- GetSolarBodies
+- GetSolarBody
+- GetSolarBodyByLocation
+- GetSolarBodyIdentifier
+- GetSun
+- GravityUp
+- IsTerrainPhysicsAvailableForActor
+- IsTerrainReadyAtLocation
+- PlanetTrace
+- PlanetUp
+- PlanetUpComponent
+- SoftLanding
+- SunDirection
+- SunDirectionRelativeToSolarBody
+- TargetBody
+- TargetFacingUp
+- TargetVelocity
+- ToPlanet

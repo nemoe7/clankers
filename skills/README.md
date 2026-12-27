@@ -8,7 +8,7 @@ Each reusable AI skill is a self-contained directory with a `SKILL.md` entry poi
 | [nuu](nuu/SKILL.md) | Build and revise web pages in a settled house style, from the typed sheet and the annotated examples to the measured result |
 | [nemoizer](nemoizer/SKILL.md) | Replace AI-flavored synonyms with the plain word, from one rotation table and a bundled linter with reviewable ignore markers |
 | [squash](squash/SKILL.md) | Compress text to token, word, character, or byte budgets without losing meaning |
-| [astroneer-modding](astroneer-modding/SKILL.md) | Mod Astroneer: content mods via repak/UAssetGUI, code mods via ModdingKit/UE 4.27, metadata.json and .pak naming standards |
+| [astroneer-modding](astroneer-modding/SKILL.md) | Astroneer UE4SS Lua mods as loose folders: install UE4SS, enable via enabled.txt/mods.txt, hot reload |
 
 ## Format
 
@@ -46,10 +46,8 @@ mkdir -p .agents/skills
 cp -R /path/to/clankers/skills/squash .agents/skills/
 ```
 
-The `astroneer-modding` skill additionally requires the user to pull
-`gh/AstroTechies/astroneermodding` into
-`skills/astroneer-modding/` before the skill can be used. That directory is
-gitignored and never committed.
+The `astroneer-modding` skill does not require any pulled upstream repo. All it needs is
+UE4SS installed for Astroneer (user action — agents cannot install game tooling).
 
 ### Discovery notes
 

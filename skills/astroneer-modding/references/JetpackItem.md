@@ -1,0 +1,39 @@
+# JetpackItem (/Script/Astro.JetpackItem)
+
+35 functions:
+
+- HandleFullyEmplaced
+- HandleOnSpawnedInSlot
+- HandlePlacedInSlot
+- HandleRemovedFromSlot
+- OnAllFuelDepleted
+- OnAttemptedActivationNoFuel
+- OnAuthorityOverrideAdded
+- OnAuthorityOverrideRemoved
+- OnBackpackCracked
+- OnClientActionPressed
+- OnClientActionReleased
+- OnCreativeFreeFuelChanged
+- OnEndOperation
+- OnFuelIsLow
+- OnFuelRecipeAmountChanged
+- OnItemDrained
+- OnItemSelectionChanged
+- OnJetpackActived
+- OnJetpackDeployed
+- OnJetpackStowed
+- OnJumpStarted
+- OnJumpStopped
+- OnJumpingTick
+- OnLanded
+- OnMovementOverrideTick
+- OnPortionChanged
+- OnPortionDepleted
+- OnRep_FuelPortionAmount
+- OnRep_JetpackActive
+- OnRep_NozzleDirection
+- OnRep_RemainingFuelState
+- OnSlottedItemsChanged
+- OnUpdateNozzleDirection
+- SendPostRateLimitTelemetry
+- SendStateTelemetry
