@@ -42,6 +42,7 @@ flowchart TB
 | [`rules/wenyan/CHATGPT-CUSTOM.txt`](rules/wenyan/CHATGPT-CUSTOM.txt) | `Unicode chars` | 1,479 `chars` |
 | [`rules/wenyan/CHATGPT-MORE.txt`](rules/wenyan/CHATGPT-MORE.txt) | `Unicode chars` | 1,161 `chars` |
 | [`skills/arena-steering/SKILL.md`](skills/arena-steering/SKILL.md) | `o200k_base` | 2,291 `tok` |
+| [`skills/astroneer-modding/SKILL.md`](skills/astroneer-modding/SKILL.md) | `o200k_base` | 1,540 `tok` |
 | [`skills/nemoizer/SKILL.md`](skills/nemoizer/SKILL.md) | `o200k_base` | 1,751 `tok` |
 | [`skills/nuu/SKILL.md`](skills/nuu/SKILL.md) | `o200k_base` | 2,961 `tok` |
 | [`skills/squash/SKILL.md`](skills/squash/SKILL.md) | `o200k_base` | 1,781 `tok` |

@@ -8,6 +8,7 @@ Each reusable AI skill is a self-contained directory with a `SKILL.md` entry poi
 | [nuu](nuu/SKILL.md) | Build and revise web pages in a settled house style, from the typed sheet and the annotated examples to the measured result |
 | [nemoizer](nemoizer/SKILL.md) | Replace AI-flavored synonyms with the plain word, from one rotation table and a bundled linter with reviewable ignore markers |
 | [squash](squash/SKILL.md) | Compress text to token, word, character, or byte budgets without losing meaning |
+| [astroneer-modding](astroneer-modding/SKILL.md) | Mod Astroneer: content mods via repak/UAssetGUI, code mods via ModdingKit/UE 4.27, metadata.json and .pak naming standards |
 
 ## Format
 
@@ -45,6 +46,11 @@ mkdir -p .agents/skills
 cp -R /path/to/clankers/skills/squash .agents/skills/
 ```
 
+The `astroneer-modding` skill additionally requires the user to pull
+`gh/AstroTechies/astroneermodding` into
+`skills/astroneer-modding/` before the skill can be used. That directory is
+gitignored and never committed.
+
 ### Discovery notes
 
 Check discovery paths and precedence against your installed agent version.
@@ -63,6 +69,7 @@ The Antigravity row covers the VS Code extension rather than the CLI. Keeping on
 | --- | --- |
 | [arena-steering](arena-steering/SKILL.md) | Arena sessions needing mid-turn messages, dependency tasks, or rendered fielded reports |
 | [squash](squash/SKILL.md) | Text that must fit one or more token, word, character, or byte budgets |
+| [astroneer-modding](astroneer-modding/SKILL.md) | Astroneer modding: content mods via repak/UAssetGUI, Lua mods via UE4SS, and metadata and pak naming standards |
 
 Skills stand alone, independent of the rule files in [rules/](../rules/).
 
