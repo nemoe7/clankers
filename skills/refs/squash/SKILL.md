@@ -18,10 +18,6 @@ license: MIT. LICENSE.txt has complete terms
 metadata:
   argument-hint: "[tokens|words|chars|bytes] [target]"
   version: "0.1.1"
-  baseline: >-
-    Unsquashed original of `SKILL.md` in this directory. Amend this file first,
-    then squash it into `SKILL.md` and re-measure that file against its budget
-    in the repository README. This file carries no budget of its own.
 ---
 
 # Squash
