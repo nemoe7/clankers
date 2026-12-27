@@ -69,7 +69,7 @@ The Antigravity row covers the VS Code extension rather than the CLI. Keeping on
 | --- | --- |
 | [arena-steering](arena-steering/SKILL.md) | Arena sessions needing mid-turn messages, dependency tasks, or rendered fielded reports |
 | [squash](squash/SKILL.md) | Text that must fit one or more token, word, character, or byte budgets |
-| [astroneer-modding](astroneer-modding/SKILL.md) | Astroneer modding: content mods via repak/UAssetGUI, Lua mods via UE4SS, and metadata and pak naming standards |
+| [astroneer-modding](astroneer-modding/SKILL.md) | Astroneer UE4SS Lua mods as loose folders: install UE4SS, enable via enabled.txt/mods.txt, hot reload |
 
 Skills stand alone, independent of the rule files in [rules/](../rules/).
 

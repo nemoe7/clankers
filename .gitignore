@@ -16,7 +16,6 @@ node_modules/
 arena-state/
 
 # Pulled upstream sources for skills (user-provided, agents never clone them)
-skills/astroneer-modding/astroneermodding/
 
 # Packaged plugin archive, built by .github/workflows/artifacts.yml
 gpt-plugins.zip

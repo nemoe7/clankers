@@ -3,6 +3,12 @@
 ## 2026-12-27
 
 ### Added
-- New skill `astroneer-modding`: baseline in `skills/refs/astroneer-modding/`, live `SKILL.md` squashed from it.
-- Content-mod workflow (repak, UAssetGUI, Modloader) and Lua mods via UE4SS (`enable_ue4ss`, `UE4SS\Scripts\main.lua` in the pak), with `metadata.json` schema v2 and `{PRIORITY}-{MOD ID}-{VERSION}_P.pak` naming rules.
-- Upstream source `gh/AstroTechies/astroneermodding`: pull it into `skills/astroneer-modding/` yourself. It is gitignored and not vendored.
+- New skill `astroneer-modding`: loose UE4SS Lua mods for Astroneer — no .pak, no repak, no metadata.json, no AstroModLoader.
+- UE4SS install (experimental v3 into Astro\Binaries\Win64\), engine version override 4.27, mod layout (enabled.txt + Scripts\main.lua), enabling via enabled.txt/mods.txt, shared libraries, hot reload.
+- Baseline in `skills/refs/astroneer-modding/`, live `SKILL.md` squashed from it.
+
+### Changed
+- Skill scope narrowed from .pak/content mods plus UE4SS to loose UE4SS Lua mods only; upstream `astroneermodding` repo dump no longer required.
+
+### Removed
+- `.pak`-based content-mod workflow, ModdingKit/UE code-blueprint section, `metadata.json` and pak naming rules.

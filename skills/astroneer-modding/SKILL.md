@@ -1,125 +1,101 @@
 ---
 name: astroneer-modding
 description: >
-  Guide Astroneer modding: content mods via repak/UAssetGUI with metadata.json and
-  {PRIORITY}-{MOD ID}-{VERSION}_P.pak naming, plus Lua mods via UE4SS.
-  Requires local copies of gh/AstroTechies/astroneermodding inside the skill directory.
+  Guide Astroneer UE4SS Lua mods installed as loose folders: install UE4SS,
+  drop a mod folder into the ue4ss Mods dir, enable it via enabled.txt or mods.txt.
+  No .pak, no repak, no metadata.json, no AstroModLoader required.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   baseline: >-
     skills/refs/astroneer-modding/SKILL.md is the unsquashed original. Amend this
     file first, then squash it into skills/astroneer-modding/SKILL.md and re-measure
     against the budget in the repository README. This file carries no budget of its own.
 ---
 
-# Astroneer Modding
+# Astroneer Modding (loose UE4SS Lua mods)
 
-Guide Astroneer modding. Use this skill when the task creates, edits, packs, or
-installs Astroneer mods, or reviews a mod against the house modding standards.
+Guide Astroneer modding with UE4SS Lua scripts installed as loose folders — no
+`.pak` files, no repak, no `metadata.json`, no AstroModLoader. Use this skill when
+the task creates, edits, enables, or reloads Astroneer UE4SS Lua mods.
 
-This skill does not contain the upstream sources itself. Before it can be used, pull
-gh/AstroTechies/astroneermodding and gh/AstroTechies/ModdingKit into
-skills/astroneer-modding/ yourself. All workflow details, standards, and examples live
-in those two repos; this file summarizes them and points at their locations.
+The upstream `astroneermodding` repo covers `.pak`-based mods via AstroModLoader;
+that workflow is intentionally out of scope here. This skill documents the loose
+UE4SS mod layout instead, sourced from the UE4SS documentation and Astroneer UE4SS
+setup notes.
 
 ## Use when
 
-- Creating a content mod that overrides cooked game assets (.uasset / .uexp pairs).
-- Packing, naming, or installing a mod .pak file.
-- Writing metadata.json per the metadata v2 standard.
-- Adding a Lua mod via UE4SS.
+- Creating or editing an Astroneer UE4SS Lua mod as a loose folder.
+- Installing UE4SS for Astroneer and configuring it for version 4.27.
+- Enabling a UE4SS Lua mod via `enabled.txt` or `mods.txt`.
+- Reloading Lua edits without restarting the game (hot reload).
 
 ## Do not use when
 
-- The task touches no Astroneer mods or modding tooling.
-- You need authoritative wording on the standards themselves; read the source docs in
-  skills/astroneer-modding/astroneermodding/docs/ instead.
-- The user has not pulled the two upstream repos into skills/astroneer-modding/.
+- The task packs `.pak` files, writes `metadata.json`, or uses AstroModLoader /
+  AutoIntegrator. Read `skills/astroneer-modding/astroneermodding/docs/` (if you
+  have dumped that repo) for that workflow instead.
+- The task touches Unreal Engine code or blueprint mods via ModdingKit.
 
 ## Prerequisites
 
-1. Pull gh/AstroTechies/astroneermodding into skills/astroneer-modding/astroneermodding/.
-   The directory is gitignored in this repo; installers must pull it themselves.
+1. Install UE4SS for Astroneer: extract the UE4SS v3 experimental build into
+   `<Astroneer install>\Astro\Binaries\Win64\` (next to `Astro.exe` / `UE4SS.dll`).
+   The experimental build creates a `ue4ss\` folder beside the executable.
+2. Open `ue4ss\UE4SS-settings.ini` and set the engine version override:
+   `[EngineVersionOverride] MajorVersion = 4, MinorVersion = 27`.
+   Astroneer runs UE 4.27; without this override UE4SS may not attach.
+3. Launch the game once so UE4SS initializes its `ue4ss\Mods\` folder.
 
-## Content mods (repak + UAssetGUI + Modloader)
+## Where mods go
 
-Source: skills/astroneer-modding/astroneermodding/docs/guides/basicSetup.rst and
-basicModding.rst.
+UE4SS loads loose mods from its `Mods` folder, created next to `UE4SS.dll`:
+`<Astroneer install>\Astro\Binaries\Win64\ue4ss\Mods\`
 
-1. Create a workspace folder (for example AstroneerModding in Documents) on a drive
-   with at least 10 GB free; reserve another 30 GB if you will also use Unreal Engine.
-2. Install repak (pre-built v0.2.2 bundle linked from basicSetup.rst) and UAssetGUI
-   (atenfyr/UAssetGUI releases).
-3. Extract the game files: copy pakchunk0-WindowsNoEditor.pak from the Astroneer
-   install (default
-   C:\Program Files (x86)\Steam\steamapps\common\ASTRONEER\Astro\Content\Paks) into a
-   GameFiles folder, then unpack it with repak.
-4. Create your mod folder:
-   <workspace>\<ModName>\<000-ModID-0.1.0_P>\ with metadata.json at its root.
-   Keep both files of every asset pair (.uasset + .uexp) together under the mirrored
-   Astro\Content\... structure inside your mod folder. Never edit files in GameFiles
-   directly.
-5. Open the copied .uasset in UAssetGUI, select engine version 4.27, edit, press
-   Ctrl+S. Ignore .bak files.
-6. Pack: right-click the <000-ModID-0.1.0_P> folder, Send to >
-   Repack folder with repak, producing <000-ModID-0.1.0_P.pak>.
-7. Install: drag the .pak onto the Modloader window and enable it. Verify in-game.
+The path can be redirected with `ModsFolderPath` in `UE4SS-settings.ini`
+(default: `<dll directory>/Mods`).
 
-## Lua mods via UE4SS
+## Mod layout
 
-Source: skills/astroneer-modding/astroneermodding/docs/guides/faq.rst (UE4SS Questions).
+Each mod is its own folder under `Mods\`:
 
-UE4SS (Unreal Engine 4/5 Scripting System) runs Lua scripts at runtime in Astroneer.
-Use it for properties and functions inaccessible to blueprints, engine hooks, or
-things blueprints cannot do (file access, internet access). A common strategy is UE4SS
-for hooks and property access, with blueprints carrying the bulk of the logic.
+```
+ue4ss\Mods\
+    <ModName>\
+        enabled.txt
+        Scripts\
+            main.lua
+```
 
-1. Set enable_ue4ss: true in metadata.json.
-2. Put your Lua script in the .pak at UE4SS\Scripts\main.lua, with the UE4SS
-   directory at the pak root. For C++ mods, put the .dll at UE4SS\dlls\main.dll
-   inside the pak.
-3. UEHelpers.lua and AstroHelpers.lua shared libraries come automatically from
-   AstroModLoader Classic and AutoIntegrator-based loaders.
+- `enabled.txt` — an empty file in the mod root; newer UE4SS versions enable the
+  mod automatically when present.
+- `Scripts\main.lua` — entry point; UE4SS runs it when the mod loads.
+- Optional: additional `.lua` files beside `main.lua`, loaded with `require`.
 
-Warning: UE4SS mods load only under AstroModLoader Classic and AutoIntegrator-based
-loaders (AutoIntegrator, Vortex Mod Manager). astro_modloader (Rust) does not support
-them, and a mod with enable_ue4ss set fails to load under it.
+For older UE4SS versions without `enabled.txt`, enable via `ue4ss\Mods\mods.txt`:
+add a line `ModName : 1` (enable) or `ModName : 0` (disable). `mods.txt` is read
+only at game startup.
 
-## metadata.json (schema v2)
+## Shared libraries
 
-Source: skills/astroneer-modding/astroneermodding/docs/standards/metadatav2.rst.
+UE4SS exposes a shared `ue4ss\Mods\shared\` folder (e.g. `shared\Types.lua` for
+API type definitions in development builds). A mod can drop its own libraries into
+`Mods\<ModName>\shared\` next to its folder; they load for every enabled mod.
+Only one copy of a shared file may exist — the last enabled mod's copy wins.
 
-Place metadata.json at the mod root, UTF-8 without BOM. Required fields:
-- schema_version: 2
-- name: display name
-- mod_id: must match the ID in the mod file name exactly
-- version: three numbers, e.g. 0.1.0
+## Developing
 
-Common optional fields: author, description, game_build, sync ("none", "server",
-"client", "serverclient"; default "serverclient"), homepage, enable_ue4ss, download,
-integrator, dependencies.
+1. Write or edit `Scripts\main.lua` in your mod folder.
+2. Save, then reload: press `Ctrl+R` in-game if hot reload is enabled
+   (`EnableHotReloadSystem` in `UE4SS-settings.ini`), otherwise restart the game.
+3. Check the UE4SS console / log for Lua errors, syntax errors, and failed
+   `require`s.
 
-## Mod .pak file names
+## Working with sources
 
-Source: skills/astroneer-modding/astroneermodding/docs/standards/pakFile.rst.
+- UE4SS Lua mod guide: https://docs.ue4ss.com/guides/creating-a-lua-mod
+- General UE4SS mod layout: https://modding.wiki/en/UnrealEngineModdingGuides/CreatingLuaModsWithUE4SS
+- Astroneer UE4SS install notes: Nexus Mods Astroneer "Mod installation (manual)"
 
-Names MUST follow {PRIORITY}-{MOD ID}-{VERSION}_P.pak, in that order:
-- {PRIORITY}: exactly 3 digits; most mods use 000 or 001; 800- and 900-level priorities
-  are reserved and MUST NOT be used by regular mods.
-- {MOD ID}: alphanumeric ASCII plus periods only; no hyphens, underscores, or spaces;
-  upper camel case recommended.
-- {VERSION}: exactly three numbers separated by periods (semver recommended).
-- _P suffix: required; marks the pak as a patch that loads after base game paks.
-
-Example: 000-TutorialMod-0.1.0_P.pak.
-
-## Working with the sources
-
-Read the full wording in the dumped repos rather than quoting from memory:
-
-- Workflow guides: skills/astroneer-modding/astroneermodding/docs/guides/
-- Standards (metadata v2, pak file names, index files):
-  skills/astroneer-modding/astroneermodding/docs/standards/
-
-The repo lives in skills/astroneer-modding/ because you pulled it there; this skill
-points at it and never duplicates its docs.
+The dumped `astroneermodding` repo is not required for this workflow and is not
+kept in `skills/astroneer-modding/`.
