@@ -26,7 +26,7 @@ The dump is large (~100k+ lines for Astroneer). Place it at `skills/astroneer-mo
 
 ## Working with sources
 
-- UE4SS Lua mod guide: https://docs.ue4ss.com/guides/creating-a-lua-mod
-- General UE4SS mod layout: https://modding.wiki/en/UnrealEngineModdingGuides/CreatingLuaModsWithUE4SS
+- UE4SS Lua mod guide: <https://docs.ue4ss.com/guides/creating-a-lua-mod>
+- General UE4SS mod layout: <https://modding.wiki/en/UnrealEngineModdingGuides/CreatingLuaModsWithUE4SS>
 - Astroneer UE4SS install notes: Nexus Mods Astroneer "Mod installation (manual)"
-- UE4SS object dumper docs: https://docs.ue4ss.com/feature-overview/dumpers.html
+- UE4SS object dumper docs: <https://docs.ue4ss.com/feature-overview/dumpers.html>

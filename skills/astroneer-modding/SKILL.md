@@ -7,6 +7,11 @@ metadata:
   version: "0.3.0"
 ---
 
+# Astroneer Modding (loose UE4SS Lua mods)
+
+Reference for writing Astroneer UE4SS Lua mods installed as loose folders under
+`ue4ss\Mods\<ModName>\Scripts\main.lua`.
+
 ## Items
 
 - `references/PhysicalItem.md` — PhysicalItem (61 funcs).
