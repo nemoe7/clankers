@@ -7,15 +7,6 @@ metadata:
   version: "0.3.0"
 ---
 
-# Astroneer Modding (loose UE4SS Lua mods)
-
-Reference for writing Astroneer UE4SS Lua mods installed as loose folders under
-`ue4ss\Mods\<ModName>\Scripts\main.lua`.
-
-Contents come from a `Ctrl+J` UE4SS object dump of Astroneer (668 `/Script/Astro.`
-classes). The raw dump is not committed — gitignored due to size. Each class has its
-own folder under `references/` with an `index.md` listing its full function set.
-
 ## Items
 
 - `references/PhysicalItem.md` — PhysicalItem (61 funcs).
